@@ -5,8 +5,8 @@
 * [Goals](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#goals-for-this-project)
 * [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-use-this-tool)
 * [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#how-to-generate-features-for-the-model)
-* [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#assessing-feature-performance)
-* [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#determining-which-features-to-remove)
+* [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#so-which-features-are-best)
+* [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#getting-rid-of-bad-features)
 
 
 ### First, some background. So what are bacteriophages anyways?
@@ -185,7 +185,7 @@ The end result was 56 features, 51 continuous and 5 boolean, that I could then s
 
 ***
 
-### Assessing feature performance
+### So which features are best
 
 Features were analyzed first by graphing _portal_ and _not-portal_ separately. Below are some examples of these plots for continuous features and boolean categorical features.
 
@@ -216,10 +216,20 @@ Lastly, the weighted mean squared difference (wMSD) was calculated for each feat
 
 ***
 
-### Determining which features to remove
+### Getting rid of bad features
 
 Models do well with better features. That doesn't mean models do well with more features. If the model is fed garbage features, then you'll end up with garbage results. Now that the features have been analyzed and broken down, it's time to look at which can be removed and which should stay.  
 
 
+**_INSERT table of features retained here_**
+
+talk about: 
+Which features were retained. 
+Which features were dropped.
+Brute force plotting to see if any features were highly correlated. Explain that highly correlated features can be reduced to a single feature. Lots of graphs, but none look to be so highly correlated that they can be combined.
+
+
+### Time to teach some machines!
+![machine learning](https://media.istockphoto.com/vectors/the-robot-astronaut-man-sits-with-laptop-search-on-the-internet-vector-id946835108?k=6&m=946835108&s=612x612&w=0&h=3hT73mfaZnwgt6hFt7R4hGLdvQbOoiQImVcap14z9bI=)
 
 
