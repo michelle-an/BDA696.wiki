@@ -46,6 +46,60 @@ Additionally the script will generate all the feature inspection graphs you can 
 
 Each protein is made up of 21 amino acids in a specific order. Trying just the frequency of each amino acid as its own feature turned out to be a predictably bad idea. Fortunately the [biopython](https://biopython.org/) package [SeqUtils](https://biopython.org/docs/1.75/api/Bio.SeqUtils.ProtParam.html) came to the rescue. 
 
+<table class="tg">
+<thead>
+  <tr>
+    <th class="tg-0pky">Features</th>
+    <th class="tg-0lax">Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="tg-0pky">Molecular Weight</td>
+    <td class="tg-0lax">Sum of the Molecular Weight (g/mol) of all Amino Acids </td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Aromaticity</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">Calculate the aromaticity according to Lobry, 1994</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Instability Index</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">Calculate the instability index according to Guruprasad et al, 1990</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Isoelectric Point</td>
+    <td class="tg-0lax">Calculate the pH at which the protein has zero net charge</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Helix Fraction</td>
+    <td class="tg-0lax">Calculate the fraction of amino acids that are V, I, Y, F, W, or L</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Turn Fraction</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">Calculate the fraction of amino acids that are </span>N, P, G, or S. </td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Sheet Fraction</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">Calculate the fraction of amino acids that are E, M, A, or L</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Molar Extinction Coefficient (oxidized)</td>
+    <td class="tg-0lax">Calculates the molar extinction coefficient assuming cystines are oxidized.</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">Molar Extinction Coefficient (reduced)</span></td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">Calculates the molar extinction coefficient assuming cystines are reduced.</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Gravy Score</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">Calculate the gravy according to Kyte and Doolittle, 1982.</span></td>
+  </tr>
+</tbody>
+</table>
+
+These are some of the useful features from biopython that can be used. However, there are some drawbacks here. First, there are only 10 features. A model with that few features isn't always terrible, but this could use some more options to choose from. Luckily, some creativity can expand this list and even retain some positional information from the original sequence.
+
+Cutting each sequence into quintiles and running 
 
 talk about
 * basic features from sequtils, number of features
