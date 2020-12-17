@@ -4,7 +4,7 @@
 * [Background](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#first-some-background-so-what-are-bacteriophages-anyways)
 * [Goals](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#goals-for-this-project)
 * [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-use-this-tool)
-* [Feature Selection](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-choose-the-best-features-for-the-model)
+* [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-generate-the-best-features-for-the-model)
 
 
 
@@ -42,22 +42,14 @@ Additionally the script will generate all the feature inspection graphs you can 
 ***
 
 
-### How to choose the best features for the model?
+### How to generate features for the model?
 
-Each protein is made up of 21 amino acids in a specific order. 
+Each protein is made up of 21 amino acids in a specific order. Trying just the frequency of each amino acid as its own feature turned out to be a predictably bad idea. Fortunately the [biopython](https://biopython.org/) package [SeqUtils](https://biopython.org/docs/1.75/api/Bio.SeqUtils.ProtParam.html) came to the rescue. 
 
 
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-0pky">hi</th>
-    <th class="tg-0pky"></th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-0pky"></td>
-    <td class="tg-0pky">[bye](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#first-some-background-so-what-are-bacteriophages-anyways)</td>
-  </tr>
-</tbody>
-</table>
+talk about
+* basic features from sequtils, number of features
+* getting creative...
+* flexibility scoring/smoothing/etc
+* quintiles and reasoning behind this
+* total number of features 
