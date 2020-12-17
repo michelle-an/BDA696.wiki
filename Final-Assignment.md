@@ -1,10 +1,10 @@
 # Bacteriophage ORF detection and prediction using Machine Learning Methods
 
 ## Index
-* [Background](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/_edit#first-some-background-so-what-are-bacteriophages-anyways)
-* [Goals](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/_edit#goals-for-this-project)
-* [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/_edit#how-to-use-this-tool)
-* [Feature Selection](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/_edit#how-to-choose-the-best-features-for-the-model)
+* [Background](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#first-some-background-so-what-are-bacteriophages-anyways)
+* [Goals](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#goals-for-this-project)
+* [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-use-this-tool)
+* [Feature Selection](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-choose-the-best-features-for-the-model)
 
 
 
