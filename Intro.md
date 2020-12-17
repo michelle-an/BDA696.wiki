@@ -37,4 +37,4 @@ Additionally the script will generate all the feature inspection graphs you can 
 
 ![credit: Wikimedia](https://upload.wikimedia.org/wikipedia/commons/e/eb/Bacteriophage.jpg)
 
-# [Feature Selection](https://github.com/michelle-an/BDA696/wiki/Feature-Selection)
+## [Next: Feature Selection](https://github.com/michelle-an/BDA696/wiki/Feature-Selection)
