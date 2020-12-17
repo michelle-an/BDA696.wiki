@@ -210,6 +210,8 @@ Lastly, the weighted mean squared difference (wMSD) was calculated for each feat
 **_INSERT a single wMSD example plot here_**
 
 
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+
 ***
 
 ### Determining which features to remove
