@@ -5,11 +5,8 @@
 * [Goals](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#goals-for-this-project)
 * [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-use-this-tool)
 * [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-generate-the-best-features-for-the-model)
-
-
-
-
-
+* [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#assessing-feature-performance)
+* Trimming Features
 
 
 ### First, some background. So what are bacteriophages anyways?
@@ -44,7 +41,7 @@ Additionally the script will generate all the feature inspection graphs you can 
 
 ### How to generate features for the model?
 
-Each protein is made up of 21 amino acids in a specific order. Trying just the frequency of each amino acid as its own feature turned out to be a predictably bad idea. Fortunately the [biopython](https://biopython.org/) package [SeqUtils](https://biopython.org/docs/1.75/api/Bio.SeqUtils.ProtParam.html) came to the rescue. 
+Each protein is made up of 21 amino acids in a specific order. Trying just the frequency of each amino acid as its own feature turned out to be a predictably bad idea. Fortunately the [`biopython`](https://biopython.org/) package [`SeqUtils`](https://biopython.org/docs/1.75/api/Bio.SeqUtils.ProtParam.html) came to the rescue. 
 
 <table class="tg">
 <thead>
@@ -97,13 +94,88 @@ Each protein is made up of 21 amino acids in a specific order. Trying just the f
 </tbody>
 </table>
 
-These are some of the useful features from biopython that can be used. However, there are some drawbacks here. First, there are only 10 features. A model with that few features isn't always terrible, but this could use some more options to choose from. Luckily, some creativity can expand this list and even retain some positional information from the original sequence.
+These are some of the useful features from biopython that can be used. However, there are some drawbacks here. First, there are only 10 features. A model with that few features isn't always terrible, but this could use some more options to choose from. Luckily, some creativity can expand this list and even retain some positional information from the original sequence. Splitting each sequence into quintiles and running these features on each quintile helps grow the list of features. Each quintile retains some positional information as well.
 
-Cutting each sequence into quintiles and running 
+`Biopython.SeqUtils` can also estimate the flexibility score of each 7 amino acid oligomer in the sequence. This presents a few opportunities for additional features.
+ 
+<table class="tg">
+<thead>
+  <tr>
+    <th class="tg-0lax">Features</th>
+    <th class="tg-0lax">Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="tg-0lax">Mean Flexibility</td>
+    <td class="tg-0lax">Take the mean of each of the flexibility scores from the sequence.</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Mean Flexibility Quintiles</td>
+    <td class="tg-0lax">Same as above, but for each quintile.</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Flexibility Ratio Above</td>
+    <td class="tg-0lax">The fraction of flexibility scores above specific thresholds<br>(1.01, 1.02, and 1.03)</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Flexibility Ratio Below</td>
+    <td class="tg-0lax">The fraction of flexibility scores below specific thresholds<br>(0.99, 0.98, 0.97)</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Mean Flexibility at Ends</td>
+    <td class="tg-0lax">The mean of the flexibility scores at each end of the protein. Ends<br>are defined as the first and last 5% of the sequence.</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Peak Flexibility Smoothed</td>
+    <td class="tg-0lax">Max flexibility value across the sequence after smoothing by<br>averaging each value with it's 4 nearest neghibors.</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Peak Flexibility Relative Position</td>
+    <td class="tg-0lax">The relative position on the sequence where the peak flexibility<br>value occurs. </td>
+  </tr>
+</tbody>
+</table>
 
-talk about
-* basic features from sequtils, number of features
-* getting creative...
-* flexibility scoring/smoothing/etc
-* quintiles and reasoning behind this
-* total number of features 
+Next some simple boolean features were generated using data that had already been calculated.
+
+<table class="tg">
+<thead>
+  <tr>
+    <th class="tg-0lax">Features</th>
+    <th class="tg-0lax">Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="tg-0lax">More Acidic</td>
+    <td class="tg-0lax">True if Acidic Fraction &gt; Basic Fraction</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Short Repeat</td>
+    <td class="tg-0lax">True if the sequence contains any sequence of 4 amino acids that repeats<br>elsewhere on the sequence.</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Long Repeat</td>
+    <td class="tg-0lax">Same as short repeat, but 8 amino acids.</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Acidic Isoelectric Point</td>
+    <td class="tg-0lax">True if Isoelectric Point &lt; 7</td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Highly Flexible</td>
+    <td class="tg-0lax">True if Mean Flexibility &gt; 1.0</td>
+  </tr>
+</tbody>
+</table>
+
+The end result was 56 features, 51 continuous and 5 boolean, that I could then start analyzing. 
+
+
+***
+
+### Assessing feature performance
+
+
+
