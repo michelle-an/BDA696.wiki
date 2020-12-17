@@ -6,7 +6,7 @@
 * [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-use-this-tool)
 * [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-generate-the-best-features-for-the-model)
 * [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#assessing-feature-performance)
-* [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/_edit#determining-which-features-to-remove)
+* [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#determining-which-features-to-remove)
 
 
 ### First, some background. So what are bacteriophages anyways?
