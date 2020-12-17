@@ -4,7 +4,7 @@
 * [Background](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#first-some-background-so-what-are-bacteriophages-anyways)
 * [Goals](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#goals-for-this-project)
 * [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-use-this-tool)
-* [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-generate-the-best-features-for-the-model)
+* [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#how-to-generate-features-for-the-model)
 * [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#assessing-feature-performance)
 * [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#determining-which-features-to-remove)
 
