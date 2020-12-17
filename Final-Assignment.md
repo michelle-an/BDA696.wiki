@@ -57,7 +57,7 @@ Each protein is made up of 21 amino acids in a specific order.
 <tbody>
   <tr>
     <td class="tg-0pky"></td>
-    <td class="tg-0pky">bye</td>
+    <td class="tg-0pky">[bye](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#first-some-background-so-what-are-bacteriophages-anyways)</td>
   </tr>
 </tbody>
 </table>
