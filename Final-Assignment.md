@@ -37,4 +37,7 @@ Additionally the script will generate all the feature inspection graphs you can 
 
 ![credit: Wikimedia](https://upload.wikimedia.org/wikipedia/commons/e/eb/Bacteriophage.jpg)
 
-## [Next: Feature Selection](https://github.com/michelle-an/BDA696/wiki/Feature-Selection)
+
+### How to choose the best features for the model?
+
+Each protein is made up of 21 amino acids in a specific order. 
