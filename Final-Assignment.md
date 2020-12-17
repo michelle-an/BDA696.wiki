@@ -47,3 +47,17 @@ Additionally the script will generate all the feature inspection graphs you can 
 Each protein is made up of 21 amino acids in a specific order. 
 
 
+<table class="tg">
+<thead>
+  <tr>
+    <th class="tg-0pky">hi</th>
+    <th class="tg-0pky"></th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="tg-0pky"></td>
+    <td class="tg-0pky">bye</td>
+  </tr>
+</tbody>
+</table>
