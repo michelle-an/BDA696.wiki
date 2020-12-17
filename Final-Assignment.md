@@ -21,11 +21,14 @@ When researchers sequence the genomes of bacteria, sometimes they find genes tha
 
 This is where ML comes in handy. Classifiers can read in a DNA sequence and make predictions about which classification that gene belongs to. 
 
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
 ***
 
 ### Goals for this project.
 
 Bacteriophage structural genes can be roughly split into 11 classifications. Classifying a gene into each of these 11 classes is the eventual goal, but for now I want to try and predict if a bacteriophage gene is a _portal_ or _not-portal_. 
+
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
 
 ***
 
@@ -35,6 +38,8 @@ First, download all files in the ************* folder on this github page to you
 
 Additionally the script will generate all the feature inspection graphs you can find in this wiki for each of the features, as well as a pickled random forrest classifier that can be loaded into a python script on your computer if you want to play around with an already trained and fitted version of the model. Keep in mind, you'll need to copy the code from `predict.py` to generate the necessary features as an array. Also the .csv file with all training data is included in the output.
 
+
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
 
 ***
 
@@ -171,6 +176,9 @@ Next some simple boolean features were generated using data that had already bee
 </table>
 
 The end result was 56 features, 51 continuous and 5 boolean, that I could then start analyzing. 
+
+
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
 
 
 ***
