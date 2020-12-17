@@ -11,6 +11,8 @@
 
 ### First, some background. So what are bacteriophages anyways?
 
+![bacteriophage infecting a bacteria cell](https://upload.wikimedia.org/wikipedia/commons/0/03/Phage_injecting_its_genome_into_bacterial_cell.png)
+
 [Bacteriophages](https://en.wikipedia.org/wiki/Bacteriophage), also simply called phages, are viruses that infect bacteria, but are harmless to us.
 
 With a total estimate of 10^31 particles, bacteriophages are the most abundant biological entities on Earth.
