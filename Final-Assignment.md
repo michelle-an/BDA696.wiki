@@ -191,27 +191,27 @@ The end result was 56 features, 51 continuous and 5 boolean, that I could then s
 
 Features were analyzed first by graphing _portal_ and _not-portal_ separately. Below are some examples of these plots for continuous features and boolean categorical features.
 
-**_INSERT violin plot here_** 
+![violin plot](https://i.ibb.co/6R2xxWS/Screen-Shot-2020-12-17-at-6-16-28-PM.png) 
 
-**_INSERT heatmap here_**
+![heatplot](https://i.ibb.co/VxfW0xN/newplot-18.png)
 
-Next, each feature's t-value was calculated using **_insert link to library here_**. The graph below shows the absolute values of each feature's t-value sorted small to large. Better values are on the right.
+Next, each feature's t-value was calculated using [statsmodels logit](https://www.statsmodels.org/stable/generated/statsmodels.formula.api.logit.html). The graph below shows the absolute values of each feature's t-value sorted small to large. Better values are on the right.
 
-**_INSERT t-vale plot here_**
+![t values](https://i.ibb.co/Tk5fW8D/t-val-better.png)
 
-Additionally, correlation ratios were determined using **__INSERT link to wikipedia page for correlation type__**. For each feature, a score was calculated determining the strength of the correlation between the feature's values and the _classification_ column of the dataset. This gives us a different method then a t-test to check correlation that can help us identify patterns of high quality variables.
+Additionally, correlation ratios were determined using [Cramer's V goodness of fit estimator](https://en.wikipedia.org/wiki/Cram%C3%A9r%27s_V). For each feature, a score was calculated determining the strength of the correlation between the feature's values and the _classification_ column of the dataset. This gives us a different method then a t-test to check correlation that can help us identify patterns of high quality variables.
 
-**_INSERT link to correlations plot_**
+![correlation ratios](https://i.ibb.co/V945jRZ/corr.png)
 
 A third method used was the [sklearn](https://scikit-learn.org/stable/modules/classes.html) [Random Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) [feature_importances_](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html#sklearn.ensemble.RandomForestClassifier.feature_importances_) property. This calculates the Gini importance of each feature using a random forest classifier. Higher numbers indicate a more important feature. This method isn't perfect, but each additional method gives a unique perspective on the data to help determine which features are worth keeping.
 
-**_INSERT link to feature importances plot_**
+![feature importance](https://i.ibb.co/p2B14kb/RF-imp.png)
 
 Lastly, the weighted mean squared difference (wMSD) was calculated for each feature using 10 bins. Each feature was sorted and divided into 10 bins with equal ranges. The mean response of the values in each bin was calculated and compared to the mean response of the population as a whole by calculating `(bin mean - population mean)**2`. Lastly, the wMSD values of each bin were adjusted proportionally to the sample size of each bin and summed to give a single value for the feature as a whole. The first histogram below shows the total wMSD for each feature. The second plot shows how a single plots features can be graphed to look for trends as the value increases in the feature. Consistent trends from low to high bins can help find clear correlations between the feature and the response. 
 
-**_INSERT wMSD plot here_**
+![wMSD single graph](https://i.ibb.co/ZThfqRt/Screen-Shot-2020-12-17-at-6-40-56-PM.png)
 
-**_INSERT a single wMSD example plot here_**
+![wMSD](https://i.ibb.co/tPGLYDS/Screen-Shot-2020-12-17-at-6-44-52-PM.png)
 
 
 [_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
@@ -274,6 +274,8 @@ Models do well with better features. That doesn't mean models do well with more 
   </tr>
 </tbody>
 </table>
+
+Obviously some features preformed better than others in the analysis above. But surprisingly, some of the quintiles consistently preformed better than other quintiles of the same feature. 
 
 talk about: 
 * Which features were retained. 
