@@ -7,6 +7,7 @@
 * [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#how-to-generate-features-for-the-model)
 * [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#so-which-features-are-best)
 * [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#getting-rid-of-bad-features)
+* [Training](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#time-to-teach-some-machines)
 
 
 ### First, some background. So what are bacteriophages anyways?
@@ -284,6 +285,9 @@ Next, each feature was plotted against each other feature using the MSD method f
 At this point the dataset was left with 26 continuous and 2 categorical features.
 
 [_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+
+
+***
 
 ### Time to teach some machines!
 ![machine learning](https://media.istockphoto.com/vectors/the-robot-astronaut-man-sits-with-laptop-search-on-the-internet-vector-id946835108?k=6&m=946835108&s=612x612&w=0&h=3hT73mfaZnwgt6hFt7R4hGLdvQbOoiQImVcap14z9bI=)
