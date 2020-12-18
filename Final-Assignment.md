@@ -36,9 +36,11 @@ Bacteriophage structural genes can be roughly split into 11 classifications. Cla
 
 ### How to use this tool
 
-First, download all files in the ************* folder on this github page to your working directory. Next, if you do not have it already, download Docker. Add whatever sequences you are interested in classifying in the user_inputs directory in [.fasta format](https://en.wikipedia.org/wiki/FASTA) (one sequence per file please). Then in a command prompt or terminal window navigate to your working directory and run `docker-compose up`. Give the model some time to train and eventually the predictions will be saved into a new folder called ******** .
+First, download all files in the _Final_Assignment_ folder on this github page to your working directory. Next, if you do not have it already, download Docker. Add whatever sequences you are interested in classifying in the user_inputs directory in [.fasta format](https://en.wikipedia.org/wiki/FASTA) (one sequence per file please). Then in a command prompt or terminal window navigate to your working directory and run `docker-compose up`. Give the model some time to train and eventually the predictions will be saved into a new folder called _results_. It takes a little over an hour to run this on my 2019 MacBook Pro, so be patient.
 
 Additionally the script will generate all the feature inspection graphs you can find in this wiki for each of the features, as well as a pickled random forrest classifier that can be loaded into a python script on your computer if you want to play around with an already trained and fitted version of the model. Keep in mind, you'll need to copy the code from `predict.py` to generate the necessary features as an array. Also the .csv file with all training data is included in the output.
+
+Before running the container a second time, make sure to move all files you wish to keep in the _results_ folder to another folder on your computer. Then delete the folder from your computer and run <sh cleanup.sh> to remove all old docker containers and images from your system. _(note: This script will delete all containers and images!! If you use docker for other projects, delete each container one by one manually)._
 
 
 [_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
@@ -221,15 +223,79 @@ Lastly, the weighted mean squared difference (wMSD) was calculated for each feat
 Models do well with better features. That doesn't mean models do well with more features. If the model is fed garbage features, then you'll end up with garbage results. Now that the features have been analyzed and broken down, it's time to look at which can be removed and which should stay.  
 
 
-**_INSERT table of features retained here_**
+<table class="tg">
+<thead>
+  <tr>
+    <th class="tg-0pky" colspan="4">Remaining Features</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="tg-0lax">Isoelectric point</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">basic fraction q1</span></td>
+    <td class="tg-0lax">molecular weight</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">acidic fraction q1</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Isoelectric point q1</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">basic fraction 2</span></td>
+    <td class="tg-0lax">peak flexibility smoothed</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">acidic fraction q4</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">Isoelectric point q5</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">basic fraction q3</span></td>
+    <td class="tg-0lax">peak flexibility position</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">acidic fraction q5</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">instability index</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">basic fraction q4</span></td>
+    <td class="tg-0lax">mean flexibility at end</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">gravy score</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">aromaticity index<br></td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">basic fraction q5</span></td>
+    <td class="tg-0lax">Leu-Leu dimer frequency</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">gravy score q5</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">acidic fraction</td>
+    <td class="tg-0lax">molar extinction <br>coefficient 1</td>
+    <td class="tg-0lax">Sheet secondary fraction</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">acidic isoelectric point</span></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax">basic fraction</td>
+    <td class="tg-0lax">molar extinction <br>coefficient 2</td>
+    <td class="tg-0lax">isoelectric point * (acidic <br>fraction + bacic fraction)</td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">more acidic</span></td>
+  </tr>
+</tbody>
+</table>
 
 talk about: 
-Which features were retained. 
-Which features were dropped.
-Brute force plotting to see if any features were highly correlated. Explain that highly correlated features can be reduced to a single feature. Lots of graphs, but none look to be so highly correlated that they can be combined.
+* Which features were retained. 
+* Which features were dropped.
+* Brute force plotting to see if any features were highly correlated. Explain that highly correlated features can be reduced to a single feature. Lots of graphs, but none look to be so highly correlated that they can be combined.
 
 
 ### Time to teach some machines!
 ![machine learning](https://media.istockphoto.com/vectors/the-robot-astronaut-man-sits-with-laptop-search-on-the-internet-vector-id946835108?k=6&m=946835108&s=612x612&w=0&h=3hT73mfaZnwgt6hFt7R4hGLdvQbOoiQImVcap14z9bI=)
+
+talk about:
+* Tried 3 different models. Also how data was scaled/normalized. Link and describe briefly each model.
+* Using a smaller test set, surprisingly decent performance from Random Forest and SVM, not so great from KNN.
+* Decided to use SVM. Slowest of the three to train but worth it. Not nearly so slow to run predictions. 
+* show graph from presentation
+* show a single output file.
+
+
+
+
+Note: Don't want to spend time retraining the model each time? Save the .plk output file and remove the <RUN python import_graph_train_test.py> line from the Dockerfile. 
+
+
 
 
