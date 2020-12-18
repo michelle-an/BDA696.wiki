@@ -238,7 +238,7 @@ Models do well with better features. That doesn't mean models do well with more 
   </tr>
   <tr>
     <td class="tg-0lax">Isoelectric point q1</td>
-    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">basic fraction 2</span></td>
+    <td class="tg-0lax"><span style="font-weight:400;font-style:normal">basic fraction q2</span></td>
     <td class="tg-0lax">peak flexibility smoothed</td>
     <td class="tg-0lax"><span style="font-weight:400;font-style:normal">acidic fraction q4</span></td>
   </tr>
@@ -275,16 +275,19 @@ Models do well with better features. That doesn't mean models do well with more 
 </tbody>
 </table>
 
-Obviously some features preformed better than others in the analysis above. But surprisingly, some of the quintiles consistently preformed better than other quintiles of the same feature. 
+Obviously some features preformed better than others in the analysis above. No single limit was set to exclude features. Instead, features were assessed holistically across all the above charts to determine if they preformed well in any single scoring method or performed decently across multiple methods. Surprisingly, some of the quintiles consistently preformed better than other quintiles of the same feature. Isoelectric point looks like a pretty good feature in the graphs above. But only the 1st and 5th quintiles scored consistently well. The middle quintiles seemed to be far less predictive of the response. Acidic fraction similarly didn't do as well in quintiles 2 and 3 as it did in quintiles 1, 4, and 5. Additionally, gravy score seemed most important at quintile 5.
 
-talk about: 
-* Which features were retained. 
-* Which features were dropped.
-* Brute force plotting to see if any features were highly correlated. Explain that highly correlated features can be reduced to a single feature. Lots of graphs, but none look to be so highly correlated that they can be combined.
+Mean flexibilities overall did pretty poorly and were thrown out. Only the smoothed peak flexibility, flexibility at ends, and peak flexibility position were worth saving. It looks like mean flexibility across larger regions isn't as important as identifying information about highly flexible areas. The short and long repeats also didn't do well enough to justify including.
+
+Next, each feature was plotted against each other feature using the MSD method from above. This produced more than 600 [3-D surface plots](https://plotly.com/python/3d-surface-plots/) which can be used to find correlations between features. The goal was to identify features that seemed highly correlated that could somehow be combined and reduced into a single feature. However, none of the retained features stood out as particularly well correlated. Even the same calculation across different quintiles produced different outputs. The plots are available in the results folder, but no further reduction in features was done using these plots.
+
+At this point the dataset was left with 26 continuous and 2 categorical features.
 
 
 ### Time to teach some machines!
 ![machine learning](https://media.istockphoto.com/vectors/the-robot-astronaut-man-sits-with-laptop-search-on-the-internet-vector-id946835108?k=6&m=946835108&s=612x612&w=0&h=3hT73mfaZnwgt6hFt7R4hGLdvQbOoiQImVcap14z9bI=)
+
+
 
 talk about:
 * Tried 3 different models. Also how data was scaled/normalized. Link and describe briefly each model.
@@ -295,6 +298,7 @@ talk about:
 
 
 
+All plots were generated with [plotly](https://plotly.com/python/).
 
 Note: Don't want to spend time retraining the model each time? Save the .plk output file and remove the <RUN python import_graph_train_test.py> line from the Dockerfile. 
 
