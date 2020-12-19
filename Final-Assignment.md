@@ -29,7 +29,7 @@ This is where ML comes in handy. Classifiers can read in a DNA sequence and make
 
 ### Goals for this project.
 
-Bacteriophage structural genes can be roughly split into 11 classifications. Classifying a gene into each of these 11 classes is the eventual goal, but for now I want to try and predict if a bacteriophage gene is a _portal_ or _not-portal_. 
+Bacteriophage structural genes can be roughly split into 11 classifications. Classifying a gene into each of these 11 classes is the eventual goal, but for now I want to try and predict if a gene that we know comes from a bacteriophage is a _portal_ or _not-portal_. 
 
 [_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
 
@@ -293,13 +293,16 @@ At this point the dataset was left with 26 continuous and 2 categorical features
 ![machine learning](https://media.istockphoto.com/vectors/the-robot-astronaut-man-sits-with-laptop-search-on-the-internet-vector-id946835108?k=6&m=946835108&s=612x612&w=0&h=3hT73mfaZnwgt6hFt7R4hGLdvQbOoiQImVcap14z9bI=)
 
 
+Data was split using the [sklearn.model_selection train_test_split module](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) with 20% of the data reserved for testing. Next, three different classifiers ([Random Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html), [K-Nearest Neighbors](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html), and [Support Vector Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html)) were fitted to the same training data and tested with the same test data to determine which model preformed best. The random forest and KNN models were scaled using the [sklearn Normalizer()](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.Normalizer.html) function and the SVC model using [StandardScaler()](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html). 
 
-talk about:
-* Tried 3 different models. Also how data was scaled/normalized. Link and describe briefly each model.
-* Using a smaller test set, surprisingly decent performance from Random Forest and SVM, not so great from KNN.
-* Decided to use SVM. Slowest of the three to train but worth it. Not nearly so slow to run predictions. 
-* show graph from presentation
-* show a single output file.
+The [positive and negative predictive values](https://en.wikipedia.org/wiki/Positive_and_negative_predictive_values) and accuracy scores are shown below for each model. Random Forest and SVC both did well, while KNN seems to have had a bit more trouble with this dataset. The >95% accuracy scores are surprisingly good considering the difficulty other published models have in classifying phage genes. This makes sense though when considering that all the sequences provided were preselected for known phage genes, and all that is being predicted is whether or not the gene codes for a portal protein. This result would likely be much lower if bacterial genes were also fed into the model. SVC took longer to train than the other two models combined, but I decided to use it over Random Forest due to the slight increase in negative predictive value and accuracy.
+
+
+![Classifier Performance ](https://i.ibb.co/VwPsXKD/newplot-13.png)
+
+After running a prediction on a user input, the model saves a .txt file containing the name of the file, the sequence provided, the values for each calculated feature, and the prediction. Below is an example of an output from one of the pre-provided sample .fasta input files.
+
+![sample output](https://i.ibb.co/PWrPd8b/Screen-Shot-2020-12-19-at-3-06-12-PM.png)
 
 
 
