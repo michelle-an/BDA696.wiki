@@ -1,13 +1,13 @@
 # Bacteriophage ORF detection and prediction using Machine Learning Methods
 
 ## Index
-* [Background](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#first-some-background-so-what-are-bacteriophages-anyways)
-* [Goals](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#goals-for-this-project)
-* [User Guide](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#how-to-use-this-tool)
-* [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#how-to-generate-features-for-the-model)
-* [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#so-which-features-are-best)
-* [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Final-Assignment/#getting-rid-of-bad-features)
-* [Training](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#time-to-teach-some-machines)
+* [Background](https://github.com/michelle-an/BDA696/wiki/Home/#first-some-background-so-what-are-bacteriophages-anyways)
+* [Goals](https://github.com/michelle-an/BDA696/wiki/Home/#goals-for-this-project)
+* [User Guide](https://github.com/michelle-an/BDA696/wiki/Home/#how-to-use-this-tool)
+* [Feature Creation](https://github.com/michelle-an/BDA696/wiki/Home#how-to-generate-features-for-the-model)
+* [Feature Analysis](https://github.com/michelle-an/BDA696/wiki/Home/#so-which-features-are-best)
+* [Trimming Features](https://github.com/michelle-an/BDA696/wiki/Home/#getting-rid-of-bad-features)
+* [Training](https://github.com/michelle-an/BDA696/wiki/Home#time-to-teach-some-machines)
 
 
 ### First, some background. So what are bacteriophages anyways?
