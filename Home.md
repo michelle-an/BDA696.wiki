@@ -24,14 +24,14 @@ When researchers sequence the genomes of bacteria, sometimes they find genes tha
 
 This is where ML comes in handy. Classifiers can read in a DNA sequence and make predictions about which classification that gene belongs to. 
 
-[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Home/#index)
 ***
 
 ### Goals for this project.
 
 Bacteriophage structural genes can be roughly split into 11 classifications. Classifying a gene into each of these 11 classes is the eventual goal, but for now I want to try and predict if a gene that we know comes from a bacteriophage is a _portal_ or _not-portal_. 
 
-[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Home/#index)
 
 ***
 
@@ -44,7 +44,7 @@ Additionally the script will generate all the feature inspection graphs you can 
 Before running the container a second time, make sure to move all files you wish to keep in the _results_ folder to another folder on your computer. Then delete the folder from your computer and run <sh cleanup.sh> to remove all old docker containers and images from your system. _(note: This script will delete all containers and images!! If you use docker for other projects, delete each container one by one manually)._
 
 
-[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Home/#index)
 
 ***
 
@@ -183,7 +183,7 @@ Next some simple boolean features were generated using data that had already bee
 The end result was 56 features, 51 continuous and 5 boolean, that I could then start analyzing. 
 
 
-[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Home/#index)
 
 
 ***
@@ -215,7 +215,7 @@ Lastly, the weighted mean squared difference (wMSD) was calculated for each feat
 ![wMSD](https://i.ibb.co/tPGLYDS/Screen-Shot-2020-12-17-at-6-44-52-PM.png)
 
 
-[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Home/#index)
 
 ***
 
@@ -284,7 +284,7 @@ Next, each feature was plotted against each other feature using the MSD method f
 
 At this point the dataset was left with 26 continuous and 2 categorical features.
 
-[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Final-Assignment#index)
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Home/#index)
 
 
 ***
@@ -303,6 +303,8 @@ The [positive and negative predictive values](https://en.wikipedia.org/wiki/Posi
 After running a prediction on a user input, the model saves a .txt file containing the name of the file, the sequence provided and the values for each calculated feature. The prediction is shown at the top of the file. Below is an example of an output from one of the pre-provided sample .fasta input files.
 
 ![sample output](https://i.ibb.co/0ry591M/Screen-Shot-2020-12-19-at-3-09-20-PM.png)
+
+[_Back to Index_](https://github.com/michelle-an/BDA696/wiki/Home/#index)
 
 
 ***
