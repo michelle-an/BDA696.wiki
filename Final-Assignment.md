@@ -305,10 +305,12 @@ After running a prediction on a user input, the model saves a .txt file containi
 ![sample output](https://i.ibb.co/0ry591M/Screen-Shot-2020-12-19-at-3-09-20-PM.png)
 
 
+***
 
-All plots were generated with [plotly](https://plotly.com/python/).
 
-Note: Don't want to spend time retraining the model each time? Save the .plk output file and remove the <RUN python import_graph_train_test.py> line from the Dockerfile. 
+> All plots were generated with [plotly](https://plotly.com/python/).
+
+> Note: Don't want to spend time retraining the model each time? Save the .plk output file and remove the `RUN python import_graph_train_test.py` line from the Dockerfile. 
 
 
 
