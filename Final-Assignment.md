@@ -300,9 +300,9 @@ The [positive and negative predictive values](https://en.wikipedia.org/wiki/Posi
 
 ![Classifier Performance ](https://i.ibb.co/VwPsXKD/newplot-13.png)
 
-After running a prediction on a user input, the model saves a .txt file containing the name of the file, the sequence provided, the values for each calculated feature, and the prediction. Below is an example of an output from one of the pre-provided sample .fasta input files.
+After running a prediction on a user input, the model saves a .txt file containing the name of the file, the sequence provided and the values for each calculated feature. The prediction is shown at the top of the file. Below is an example of an output from one of the pre-provided sample .fasta input files.
 
-![sample output](https://i.ibb.co/PWrPd8b/Screen-Shot-2020-12-19-at-3-06-12-PM.png)
+![sample output](https://i.ibb.co/0ry591M/Screen-Shot-2020-12-19-at-3-09-20-PM.png)
 
 
 
