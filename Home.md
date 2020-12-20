@@ -39,7 +39,7 @@ Bacteriophage structural genes can be roughly split into 11 classifications. Cla
 
 First, download all files in the _Final_Assignment_ folder on this github page to your working directory. Next, if you do not have it already, download Docker. Add whatever sequences you are interested in classifying in the user_inputs directory in [.fasta format](https://en.wikipedia.org/wiki/FASTA) (one sequence per file please). Then in a command prompt or terminal window navigate to your working directory and run `docker-compose up`. Give the model some time to train and eventually the predictions will be saved into a new folder called _results_. It takes a little under two hours to run this on my 2019 MacBook Pro, so be patient.
 
-Additionally the script will generate all the feature inspection graphs you can find in this wiki for each of the features, as well as a pickled random forrest classifier that can be loaded into a python script on your computer if you want to play around with an already trained and fitted version of the model. Keep in mind, you'll need to copy the code from `predict.py` to generate the necessary features as an array. Also the .csv file with all training data is included in the output.
+Additionally the script will generate all the feature inspection graphs you can find in this wiki for each of the features and an html file that can assist you in browsing through them. Also a pickled random forrest classifier is saved that can be loaded into a python script on your computer if you want to play around with an already trained and fitted version of the model. Keep in mind, to do this you'll need to copy the code from `predict.py` to generate the necessary features as an array. Lastly, the .csv files with all training data is included in the output.
 
 Before running the container a second time, make sure to move all files you wish to keep in the _results_ folder to another folder on your computer. Then delete the folder from your computer and run <sh cleanup.sh> to remove all old docker containers and images from your system. _(note: This script will delete all containers and images!! If you use docker for other projects, delete each container one by one manually)._
 
@@ -51,7 +51,7 @@ Before running the container a second time, make sure to move all files you wish
 
 ### How to generate features for the model?
 
-Each protein is made up of 21 amino acids in a specific order. Trying just the frequency of each amino acid as its own feature turned out to be a predictably bad idea. Fortunately the [`biopython`](https://biopython.org/) package [`SeqUtils`](https://biopython.org/docs/1.75/api/Bio.SeqUtils.ProtParam.html) came to the rescue. 
+Each protein is made up of 21 amino acids in a specific order. Trying just the frequency of each amino acid as its own feature turned out to be a predictably bad idea. Fortunately the [`biopython`](https://biopython.org/) package [`SeqUtils`](https://biopython.org/docs/1.75/api/Bio.SeqUtils.ProtParam.html) came to the rescue. Biopython is a set of useful tools for biological researchers to analyze DNA and protein sequences using python, and works as a good starting point to generate some of the first features that can be used.
 
 <table class="tg">
 <thead>
@@ -104,9 +104,10 @@ Each protein is made up of 21 amino acids in a specific order. Trying just the f
 </tbody>
 </table>
 
-These are some of the useful features from biopython that can be used. However, there are some drawbacks here. First, there are only 10 features. A model with that few features isn't always terrible, but this could use some more options to choose from. Luckily, some creativity can expand this list and even retain some positional information from the original sequence. Splitting each sequence into quintiles and running these features on each quintile helps grow the list of features. Each quintile retains some positional information as well.
+These are some of the useful features from biopython. Unfortunately, biopython only generated 10 useful features. A model with that few features isn't always terrible, but this could use some more options to choose from. Luckily, some creativity can expand this list and even retain some positional information from the original sequence. Splitting each sequence into quintiles and running these features on each quintile helps expand the list of features. Each quintile retains some positional information as well. Knowing how some of these features are calculated, it doesn't make sense to run all of them on the quintiles. Still, this helps grow the number of features quite a bit. 
 
-`Biopython.SeqUtils` can also estimate the flexibility score of each 7 amino acid oligomer in the sequence. This presents a few opportunities for additional features.
+`Biopython.SeqUtils` can also estimate the flexibility score of each 7 amino acid oligomer in the sequence. This presents a few opportunities for additional features. Because each output is a list of values of varying lengths, there are a lot of opportunities for unique ways to compress the output into a single variable. Obviously a mean can be calculated, as well as quintile means, but the data can be smoothed to remove any large sudden peaks in flexibility to analyze magnitude and relative positions of the most flexible regions. Also flexibility can be measured at only the very beginning and end of the data in a way that would have produced less accurate or less meaningful results for some of the other biopython modules. 
+
  
 <table class="tg">
 <thead>
@@ -147,7 +148,7 @@ These are some of the useful features from biopython that can be used. However, 
 </tbody>
 </table>
 
-Next some simple boolean features were generated using data that had already been calculated.
+Next some simple boolean features were generated using data that had already been calculated. 
 
 <table class="tg">
 <thead>
@@ -196,7 +197,7 @@ Features were analyzed first by graphing _portal_ and _not-portal_ separately. B
 
 ![heatplot](https://i.ibb.co/VxfW0xN/newplot-18.png)
 
-Next, each feature's t-value was calculated using [statsmodels logit](https://www.statsmodels.org/stable/generated/statsmodels.formula.api.logit.html). The graph below shows the absolute values of each feature's t-value sorted small to large. Better values are on the right.
+Next, each feature's t-value was calculated using [statsmodels logit](https://www.statsmodels.org/stable/generated/statsmodels.formula.api.logit.html). The graph below shows the absolute values of each feature's t-value sorted small to large. Better values are on the right. P-values were calculated but not shown, as the p-values for a dataset of this size tend to be so small that they are almost meaningless.
 
 ![t values](https://i.ibb.co/Tk5fW8D/t-val-better.png)
 
